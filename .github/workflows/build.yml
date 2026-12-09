@@ -3,15 +3,17 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - '**/*.gradle'
-      - 'gradle.properties'
-      - 'src/**'
+      - 'source.zip'
       - '.github/workflows/build.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack source project
+        run: |
+          test -f source.zip
+          unzip -o source.zip -d .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
